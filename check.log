@@ -1,0 +1,11 @@
+=== Draft 20b (Effective 1/3 Mahler Measure) Verification Suite ===
+[1/3] Global C*-Poisson & Closed-Form Two-Radius Kernels
+  [PASS] 50,000-pair dominance checks passed for Poisson and Two-Radius.
+[2/3] Formal 60-digit mp.iv Certificate (ALL d >= 3, zero sampling)
+  [PASS] Regime 1 (3..55): 3.2610398107420017358
+  [PASS] Regime 2 (924 blocks, 56..10^50): Poisson >= 0.32005472814228271386, Two-Radius >= 0.3366849317314288636
+  [PASS] Regime 3 (all d >= 10^50): uniform RS tail >= 0.33659211273404075772
+  [PASS] Global certified: Poisson >= 0.32005472814228271386, Two-Radius >= 0.33659211273404075772 (> 1/3)
+[3/3] Beurling-Selberg Diagonal Floor LP Check (K = 250, M = 4)
+  [PASS] C_0 * exp(4) >= 0.370351 > 1/pi = 0.318310.
+=== ALL CHECKS PASSED (EXIT 0) ===

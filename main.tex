@@ -1,0 +1,497 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\textwidth}{6.24in}\setlength{\oddsidemargin}{.13in}
+\setlength{\textheight}{8.8in}\setlength{\topmargin}{-.5in}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+
+\title{An Effective One-Third Bound for Mahler Measure\\from Two Logarithmic Kernels}
+
+\author{Akram Younso\\{\small Project director and contact}}
+\date{January 1, 2027}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Every algebraic number of degree $d\ge3$ that is not a root of unity satisfies
+\[
+ \log M(\alpha)\ge 0.336592112734
+ \left(\frac{\log\log d}{\log d}\right)^3 .
+\]
+We use the Gram inequality for a difference of two logarithmic kernels, together with prime resultants. A finite interval calculation covers the intermediate degrees and explicit prime estimates control the entire tail. The same inequality recovers Louboutin's asymptotic constant $9/4$. We prove that arbitrary nonnegative prime weights and summable nonnegative Fourier coefficients cannot improve that constant in this inequality.
+\end{abstract}
+
+% ====================================================================
+\section{Introduction}
+% ====================================================================
+
+For a nonzero polynomial $P(x)=a_0\prod_{i=1}^d(x-\alpha_i)\in\Z[x]$, the (logarithmic) Mahler measure is
+\[
+\log M(P) := \log|a_0| + \sum_{i=1}^d \log_+|\alpha_i|,
+\]
+where $\log_+ t := \max(0,\log t)$. For an algebraic number $\alpha$, we write $M(\alpha):=M(P)$ where $P\in\Z[x]$ is its primitive minimal polynomial. Lehmer's 1933 problem asks whether there exists an absolute constant $c>0$ such that $M(\alpha)\ge 1+c$ for every nonzero algebraic number $\alpha$ that is not a root of unity.
+
+Dobrowolski~\cite{Dobrowolski1979} proved a lower bound of shape
+\[
+\log M(\alpha) \;\ge\; c\left(\frac{\log\log d}{\log d}\right)^3
+\]
+for all non-cyclotomic algebraic numbers $\alpha$ of degree $d\ge 3$. Cantor and Straus~\cite{CantorStraus1982} improved the asymptotic constant to $2-\varepsilon$ using interpolation determinants, and Louboutin~\cite{Louboutin1983} obtained the asymptotic constant $\frac{9}{4}-\varepsilon$. On the effective side (valid for \emph{all} degrees, not merely sufficiently large $d$), Voutier~\cite{Voutier1996} proved in 1996 that
+\[
+\log M(\alpha) \;>\; \frac{1}{4}\left(\frac{\log\log d}{\log d}\right)^3
+\]
+for all non-cyclotomic $\alpha$ of degree $d\ge 2$ (noting that for $d=2$ the right-hand side is negative since $\log\log 2 < 0$). We compare with this all-degree estimate. A different relative problem for canonical heights over fields of periodic points is treated in~\cite{periodic}.
+
+In this paper, we replace auxiliary polynomials and determinant rank bounds with positive semi-definiteness of smoothed logarithmic kernels on $\C^*$. For any summable nonnegative sequence $\lambda=\{\lambda_k\}_{k=1}^\infty$ and the continuous unit-disk retraction $z_*:=z$ ($|z|\le 1$), $z_*:=1/\bar{z}$ ($|z|>1$), the kernel $K_\lambda(z,w):=\operatorname{Re}\sum_{k=1}^\infty \lambda_k(z_*\overline{w_*})^k$ is real symmetric positive semi-definite on $\C^*$. Evaluating its quadratic form on weighted prime-power orbits $\{\alpha_i^p\}$ converts the exact prime resultant bound $|\Res(P_p,P)|\ge p^d$ directly into an explicit lower bound on $\log M(\alpha)$.
+
+Our main effective result crosses the $1/3$ barrier for every degree $d\ge 3$ (and hence trivially for all $d\ge 2$ as well).
+
+\begin{theorem}[Effective $1/3$ lower bound for Mahler measure]\label{thm:effective}
+For every non-cyclotomic algebraic number $\alpha$ of degree $d\ge 3$,
+\[
+\log M(\alpha) \;\ge\; c_{\mathrm{eff}}\left(\frac{\log\log d}{\log d}\right)^3,
+\]
+where:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item With the elementary single-radius $\C^*$-Poisson kernel~\eqref{eq:cstar-pois}: $c_{\mathrm{eff}} = 0.320054728142 > 0.32$.
+\item With the closed-form Two-Radius kernel~\eqref{eq:two-radius-closed} ($\kappa=1.4$, $a=0.5$):
+\[
+c_{\mathrm{eff}} = 0.336592112734 \;>\; \frac{1}{3}.
+\]
+\end{enumerate}
+In particular, $M(\alpha) > 1 + \frac{1}{3}\bigl(\frac{\log\log d}{\log d}\bigr)^3$ for all non-cyclotomic algebraic numbers $\alpha$ of degree $d\ge 2$, improving Voutier's 1996 constant $1/4$ by over $34.6\%$.
+\end{theorem}
+
+The same kernel inequality gives a proof of Louboutin's exact asymptotic constant $9/4$ (Theorem~\ref{thm:louboutin}), a diagonal bound proving that $9/4$ is unimprovable within the prime-only reproducing-kernel framework (Theorem~\ref{thm:barrier}), and an effective torsion homology growth bound for cyclic branched covers of fibered knots (Corollary~\ref{cor:knots}).
+
+\begin{remark}[Independence of the verification]
+Every numerical step in Theorem~\ref{thm:effective} is checked in $60$-digit directed-rounding interval arithmetic (\texttt{mpmath.iv}, \texttt{dps=60}) by the standalone script \texttt{verify.py}, with zero grid sampling: degrees $3\le d\le 55$ use the certified root bracket for Lehmer's polynomial together with~\cite{MRW2008,Smyth1971}; degrees $56\le d\le 10^{50}$ are covered exhaustively by $924$ strictly contiguous integer blocks; and all $d\ge 10^{50}$ are proved uniformly by a closed-form Abel-summation argument using Rosser--Schoenfeld's classical prime bounds~\cite{RosserSchoenfeld1962}.
+\end{remark}
+
+% ====================================================================
+\section{Global \texorpdfstring{$\C^*$}{C*}-Poisson and Two-Radius reproducing kernels}
+% ====================================================================
+
+Define the continuous retraction $z_*:\C^*\to\overline{\D}\setminus\{0\}$ by
+\[
+z_* := \begin{cases} z & \text{if } |z|\le 1, \\ 1/\bar{z} & \text{if } |z|>1. \end{cases}
+\]
+For any sequence $\lambda=\{\lambda_k\}_{k=1}^\infty$ of nonnegative real numbers with $A(\lambda):=\sum_{k=1}^\infty \lambda_k < \infty$, define
+\[
+K_\lambda(z,w) := \operatorname{Re}\sum_{k=1}^\infty \lambda_k (z_*\overline{w_*})^k \qquad (z,w\in\C^*).
+\]
+
+\begin{proposition}[Global $\C^*$-Poisson and Exact Closed-Form Two-Radius Kernels]\label{prop:cstar}
+Let $\lambda=\{\lambda_k\}_{k=1}^\infty$ be nonnegative and summable with $A(\lambda)=\sum_{k=1}^\infty \lambda_k$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Positive semi-definiteness:} $K_\lambda$ is real symmetric positive semi-definite on $\C^*$ and satisfies $K_\lambda(z,z)\le A(\lambda)$ for all $z\in\C^*$.
+\item \emph{Global $\C^*$-Poisson kernel:} For $\lambda_k=r^k/k$ ($0<r<1$), the kernel $K_r(z,w)=-\log|1-rz_*\overline{w_*}|$ has $A_r=\log\frac{1}{1-r}$ and satisfies, for all $z\neq w\in\C^*$,
+\begin{equation}\label{eq:cstar-pois}
+K_r(z,w) \;\le\; -\log|z-w| + \log_+|z| + \log_+|w| + \frac{1}{2}\log\frac{1}{r}.
+\end{equation}
+\item \emph{Subharmonic reduction:} The optimal global constant
+\[
+C(\lambda) := \sup_{z\neq w\in\C^*}\bigl(K_\lambda(z,w) + \log|z-w| - \log_+|z| - \log_+|w|\bigr)
+\]
+reduces to the one-dimensional torus supremum
+\[
+C(\lambda) = \max\!\left(0,\; \sup_{\theta\in(0,\pi]}\left[\sum_{k=1}^\infty \lambda_k\cos(k\theta) + \log\!\bigl(2\sin(\theta/2)\bigr)\right]\right).
+\]
+\item \emph{Exact Closed-Form Two-Radius Theorem:} For $0<r_2<r_1<1$ and $0<a<1$, the kernel
+\[
+K_{r_1,r_2,a} := \frac{K_{r_1}-aK_{r_2}}{1-a}
+\]
+is positive semi-definite with $A_{r_1,r_2,a}=\frac{1}{1-a}\bigl(\log\frac{1}{1-r_1}-a\log\frac{1}{1-r_2}\bigr)$. Setting $e_j:=1-r_j$ and $G(u):=(e_2^2+r_2 u)^a u^{1-a}/(e_1^2+r_1 u)$ on $(0,4]$, the equation $\frac{d}{du}\log G(u)=0$ has linear numerator in $u$ after clearing denominators. Omit the candidate $u^*$ when its denominator vanishes. This gives
+\[
+C(r_1,r_2,a) = \max\!\left(0,\; \max_{u\in\{4\}\cup(\{u^*\}\cap(0,4))} \frac{\log G(u)}{2(1-a)}\right),
+\qquad u^* := \frac{(1-a)e_1^2 e_2^2}{a r_1 e_2^2 - r_2 e_1^2}.
+\]
+In particular, whenever $a r_1 e_2^2 \le r_2 e_1^2$, $G$ is strictly increasing on $(0,4]$ and
+\begin{equation}\label{eq:two-radius-closed}
+C(r_1,r_2,a) = \max\!\left(0,\; \frac{-\log(1-e_1/2) + a\log(1-e_2/2)}{1-a}\right)
+\end{equation}
+holds exactly on all of $\C^*\times\C^*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(a)} For each $k\ge 1$, $\operatorname{Re}((z_*\overline{w_*})^k) = \operatorname{Re}(z_*^k)\operatorname{Re}(w_*^k) + \operatorname{Im}(z_*^k)\operatorname{Im}(w_*^k)$ is positive semi-definite. Since $|z_*|\le 1$, the series converges uniformly on $\C^*\times\C^*$ and $K_\lambda(z,z)=\sum_{k=1}^\infty \lambda_k |z_*|^{2k}\le A(\lambda)$.
+
+\medskip
+\noindent\textup{(b)} We verify $|1-rz_*\overline{w_*}|^2 \ge r\,|z-w|^2 e^{-2\log_+|z|-2\log_+|w|}$ by checking all cases:
+\begin{itemize}
+\item If $|z|\le 1$ and $|w|\le 1$, direct expansion gives the exact identity
+\[
+|1-rz\bar{w}|^2 - r|z-w|^2 = (1-r|z|^2)(1-r|w|^2) \ge 0.
+\]
+\item If $|z|>1$ and $|w|\le 1$, then $|z|\,|1-rz_*\bar{w}|=|z-rw|$, and
+\[
+|z-rw|^2 - r|z-w|^2 = (1-r)(|z|^2 - r|w|^2) > 0.
+\]
+\item If $|z|\le 1$ and $|w|>1$, swap $z$ and $w$.
+\item If $|z|>1$ and $|w|>1$, apply the first case to $(z_*,w_*)$ using the identity $|z_*-w_*|=|z-w|/(|z||w|)$.
+\end{itemize}
+Taking $-\frac{1}{2}\log$ yields~\eqref{eq:cstar-pois}.
+
+\medskip
+\noindent\textup{(c)} Fix $w\in\C^*$ and consider $g_w(z):=K_\lambda(z,w)+\log|z-w|-\log_+|z|-\log_+|w|$. On $\D$, $K_\lambda(\cdot,w)$ is harmonic and $\log|z-w|$ is subharmonic, so $g_w$ is subharmonic on $\D$. On $\{|z|>1\}\cup\{\infty\}$, writing $\zeta:=1/\bar{z}\in\D$ gives $z_*=\zeta$, so $K_\lambda(1/\bar{\zeta},w)$ is harmonic in $\zeta$ while $\log|z-w|-\log|z|=\log|1-w\bar{\zeta}|$ is subharmonic in $\zeta$ with value $0$ at $\zeta=0$ (corresponding to $z=\infty$). By the maximum principle on both domains,
+\[
+\sup_{z\in\C^*} g_w(z) = \max\!\Bigl(-\log_+|w|,\;\sup_{|z|=1} g_w(z)\Bigr) \le \max\!\Bigl(0,\;\sup_{|z|=1} g_w(z)\Bigr),
+\]
+with $0$ attained in the limit $z\to\infty$ when $|w|\le 1$. Applying the same maximum principle in $w$ for fixed $|z|=1$ and invoking rotational invariance $K_\lambda(e^{i\phi}z,e^{i\phi}w)=K_\lambda(z,w)$ gives~(c).
+
+\medskip
+\noindent\textup{(d)} The series coefficients $\lambda_k=(r_1^k-ar_2^k)/(k(1-a))$ are strictly positive since $0<r_2<r_1<1$ and $0<a<1$, proving PSD. Setting $u:=4\sin^2(\theta/2)\in(0,4]$ on the unit circle gives $|1-r_je^{i\theta}|^2 = (1-r_j)^2 + 4r_j\sin^2(\theta/2) = e_j^2+r_j u$, so
+\[
+K_{r_1,r_2,a}(e^{i\theta},1) + \log|1-e^{i\theta}| = \frac{\log G(u)}{2(1-a)}.
+\]
+Differentiating $\log G(u)$ yields
+\begin{align*}
+\frac{G'(u)}{G(u)}
+&= \frac{a r_2 u(e_1^2+r_1 u) + (1-a)(e_1^2+r_1 u)(e_2^2+r_2 u) - r_1 u(e_2^2+r_2 u)}{u(e_1^2+r_1 u)(e_2^2+r_2 u)} \\
+&= \frac{(r_2 e_1^2 - a r_1 e_2^2)u + (1-a)e_1^2 e_2^2}{u(e_1^2+r_1 u)(e_2^2+r_2 u)},
+\end{align*}
+where the quadratic coefficient $a r_1 r_2 + (1-a)r_1 r_2 - r_1 r_2 = 0$ cancels identically. Since $\lim_{u\to 0^+} G(u)=0$ and the numerator is strictly positive at $u=0$, the supremum of $G$ on $(0,4]$ is attained either at $u=4$ or at the unique positive zero $u^*$ when $a r_1 e_2^2 > r_2 e_1^2$. In particular, when $a r_1 e_2^2 \le r_2 e_1^2$, $G'(u)>0$ everywhere on $(0,4]$, so the maximum is attained at $u=4$, where $e_j^2+4r_j = (1+r_j)^2 = (2-e_j)^2 = 4(1-e_j/2)^2$. Substituting gives~\eqref{eq:two-radius-closed}.
+\end{proof}
+
+\begin{remark}[Why Two-Radius beats single-radius Poisson]
+For small $e_1 = \varepsilon/d$ and $e_2 = \kappa e_1$ ($\kappa>1$, $0<a<1$), the condition $a r_1 e_2^2 \le r_2 e_1^2$ holds whenever $a\kappa^2 \le 1 + O(e_1)$. Meanwhile, the diagonal cost $A = \log(1/e_1) - \frac{a}{1-a}\log\kappa$ drops by a fixed additive constant relative to Poisson, while the global constant $C \approx \frac{1-a\kappa}{2(1-a)} e_1$ is strictly smaller than the Poisson value $\frac{1}{2}e_1$. At $(\kappa,a)=(1.4,0.5)$, $a\kappa^2 = 0.98 < 1$, and $dC$ drops by $40\%$ relative to Poisson, lifting the certified effective constant from $0.32005$ past $1/3$ to $0.33659$.
+\end{remark}
+
+% ====================================================================
+\section{Prime-weighted Gram inequality and Louboutin's \texorpdfstring{$9/4$}{9/4} bound}
+% ====================================================================
+
+If $\alpha$ is not an algebraic integer (so the leading coefficient $|a_0|$ of its primitive minimal polynomial is at least~$2$), then $\log M(\alpha)\ge\log 2$, which exceeds both Theorem~\ref{thm:effective} and Theorem~\ref{thm:louboutin}. We therefore assume $P(x)=\prod_{i=1}^d(x-\alpha_i)\in\Z[x]$ is monic, irreducible, and non-cyclotomic of degree $d\ge 3$, and set $L:=\log M(P)=\sum_{i=1}^d\log_+|\alpha_i|>0$.
+
+In proving a lower bound $L\ge F(d)$ by strong induction on $d$ (for any strictly decreasing function $F$ on $[56,\infty)$ satisfying $F(d)\le\log\lambda_0$, where $\lambda_0\approx 1.176280818$ is Lehmer's number, the unique root $>1$ of $P_{10}(x)=x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1$), we use the following standard reduction.
+
+\begin{lemma}[Degree reduction and exact prime resultants]\label{lem:mahler-red}
+Under the strong-induction hypothesis above, we may assume $\Q(\alpha^p)=\Q(\alpha)$ for every prime $p$. Consequently, writing $P_p(x):=\prod_{i=1}^d(x-\alpha_i^p)\in\Z[x]$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For every prime $p$ (and for $p=1$), $\sum_{i\neq j}\log|\alpha_i^p-\alpha_j^p| = \log|\disc(P_p)| \ge 0$.
+\item For distinct primes $p\neq q$ (or $q=1$), $\alpha_i^p\neq\alpha_j^q$ for all $i,j$, and $\sum_{i,j}\log|\alpha_i^p-\alpha_j^q| = \log|\Res(P_p,P_q)| \ge 0$.
+\item For every prime $p$ (including ramified primes), $\sum_{i,j}\log|\alpha_i^p-\alpha_j| = \log|\Res(P_p,P)| \ge d\log p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $K=\Q(\alpha^p)$ is proper in $E=\Q(\alpha)$, of relative degree $r=[E:K]>1$. Set $\gamma=N_{E/K}(\alpha)$. Then $\gamma^p=(\alpha^p)^r$, so $\gamma$ is a nonzero algebraic integer of positive absolute logarithmic height $h(\gamma)=r h(\alpha)$. Its degree $e$ is at most $d/r$, whence $\log M(\gamma)=e h(\gamma)\le d h(\alpha)=\log M(\alpha)$. This argument does not require $r=p$. If $e=1$ the lower bound is $\log 2$, and if $2\le e\le55$ use~\cite{MRW2008,Smyth1971}. Otherwise apply induction at $e$ and monotonicity. For the asymptotic result iterate to a degree with no drop. If these terminal degrees stay bounded the positive minimum follows by finiteness of bounded-degree monic polynomials of bounded measure (bound each coefficient by a binomial coefficient times the measure). If they grow, the asymptotic bound there transfers by eventual monotonicity. Thus we may assume no drop.
+
+Thus $\alpha_1^p,\dots,\alpha_d^p$ are pairwise distinct for every prime $p$, so $\disc(P_p)\in\Z\setminus\{0\}$, proving~(1). For~(2), if $\alpha_i^p=\alpha_j^q$ with $p\neq q$, then comparing Weil heights gives $ph(\alpha)=h(\alpha_i^p)=h(\alpha_j^q)=qh(\alpha)$, forcing $h(\alpha)=0$, contradicting that $\alpha$ is non-cyclotomic; hence $\Res(P_p,P_q)\in\Z\setminus\{0\}$. For~(3), Fermat's little theorem implies $P(x^p)-P(x)^p \in p\Z[x]$. Evaluating at $x=\alpha_i$ gives $P(\alpha_i^p)\in p\Z[\alpha_i]\setminus\{0\}$ (nonzero by~(2)). Hence $p^{-d}\Res(P_p,P) = \prod_{i=1}^d \bigl(p^{-1}P(\alpha_i^p)\bigr)$ is a nonzero algebraic integer in $\Q$, i.e., a nonzero integer, so $|\Res(P_p,P)|\ge p^d$.
+\end{proof}
+
+\begin{proposition}[Prime-weighted Gram inequality for Mahler measure]\label{prop:mahler-master}
+Assume $\Q(\alpha^p)=\Q(\alpha)$ for every prime $p$. Let $K_\lambda$ be any positive semi-definite kernel from Proposition~\ref{prop:cstar} with diagonal bound $A\ge A(\lambda)$ and global constant $C\ge C(\lambda)\ge 0$. For any finite set $\cP$ of primes and any nonnegative weights $\{w_p\}_{p\in\cP}$, set $w_1:=1$, $\cF:=\{1\}\cup\cP$, and
+\begin{gather*}
+S_0 := \sum_{p\in\cP} w_p,\qquad
+S_1 := \sum_{p\in\cP} p w_p,\qquad
+S_2 := \sum_{p\in\cP} w_p^2, \\
+S_{1,2} := \sum_{p\in\cP} p w_p^2,\qquad
+S_{\log} := \sum_{p\in\cP} w_p \log p.
+\end{gather*}
+Then
+\begin{equation}\label{eq:mahler-master}
+2L\!\left((1+S_0)(1+S_1) - \frac{1+S_{1,2}}{d}\right)
+\;\ge\; 2S_{\log} - (1+S_2)A - dC(1+S_0)^2 + C(1+S_2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:cstar}(a), positive semi-definiteness of $K_\lambda$ on the multisets $\{\alpha_i^p : p\in\cF,\, 1\le i\le d\}$ gives
+\[
+0 \;\le\; \sum_{p,q\in\cF} w_p w_q \sum_{i,j=1}^d K_\lambda(\alpha_i^p,\alpha_j^q)
+\;\le\; d(1+S_2)A + \sum_{(p,i)\neq(q,j)} w_p w_q K_\lambda(\alpha_i^p,\alpha_j^q).
+\]
+By definition of $C(\lambda)$, for every $(p,i)\neq(q,j)$ (note $\alpha_i^p\neq\alpha_j^q$ by Lemma~\ref{lem:mahler-red}),
+\[
+K_\lambda(\alpha_i^p,\alpha_j^q) \;\le\; -\log|\alpha_i^p-\alpha_j^q| + p\log_+|\alpha_i| + q\log_+|\alpha_j| + C.
+\]
+Substituting this bound into the off-diagonal sum and noting that there are $d^2(1+S_0)^2 - d(1+S_2)$ ordered pairs $(p,i)\neq(q,j)$ weighted by $w_pw_q$, we estimate the three contributions:
+\begin{itemize}
+\item By Lemma~\ref{lem:mahler-red}, every pair $(p,q)$ contributes $\sum_{(p,i)\neq(q,j)}\log|\alpha_i^p-\alpha_j^q|\ge 0$, while each pair $\{p,1\}$ and $\{1,p\}$ ($p\in\cP$) contributes at least $d\log p$. Hence
+\[
+\sum_{(p,i)\neq(q,j)} w_p w_q\bigl(-\log|\alpha_i^p-\alpha_j^q|\bigr) \;\le\; -2d\sum_{p\in\cP} w_p\log p = -2d S_{\log}.
+\]
+\item By symmetry and $\sum_{i=1}^d \log_+|\alpha_i| = L$,
+\begin{align*}
+\sum_{(p,i)\neq(q,j)} w_p w_q\bigl(p\log_+|\alpha_i| + q\log_+|\alpha_j|\bigr)
+&= 2L\sum_{p\in\cF} p w_p\bigl(d(1+S_0)-w_p\bigr) \\
+&= 2dL\!\left((1+S_0)(1+S_1)-\frac{1+S_{1,2}}{d}\right).
+\end{align*}
+\item The constant $C$ contributes $C\bigl(d^2(1+S_0)^2 - d(1+S_2)\bigr)$.
+\end{itemize}
+Combining these bounds and dividing by $d>0$ yields~\eqref{eq:mahler-master}.
+\end{proof}
+
+\begin{theorem}[Kernel proof of Louboutin's $9/4$ asymptotic]\label{thm:louboutin}
+For every $\varepsilon>0$, there exists $D(\varepsilon)$ such that every non-cyclotomic algebraic number $\alpha$ of degree $d\ge D(\varepsilon)$ satisfies
+\[
+\log M(\alpha) \;\ge\; \left(\frac{9}{4}-\varepsilon\right)\!\left(\frac{\log\log d}{\log d}\right)^3.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $L_d:=\log d$ and $\ell_d:=\log\log d$. In Proposition~\ref{prop:mahler-master}, choose the single-radius Poisson kernel $K_r$ with $r:=1-\varepsilon_d/d$, where $\varepsilon_d:=\ell_d^2/L_d^2$, so that $A=(1+o(1))L_d$ and $dC = -\frac{d}{2}\log(1-\varepsilon_d/d) = (\frac{1}{2}+o(1))\ell_d^2/L_d^2$. For a fixed parameter $\beta>0$, set $X:=\beta L_d^2/\ell_d$ and choose triangle weights $w_p:=s\,u_p$ with $u_p:=(1-p/X)_+$ for primes $p\le X$.
+
+Since $\log X=(2+o(1))\ell_d$, the Prime Number Theorem and Abel summation yield
+\begin{gather*}
+u_{\log} := \sum_{p\le X} u_p\log p \sim \frac{X}{2},\qquad
+u_0 := \sum_{p\le X} u_p \sim \frac{X}{4\ell_d}, \\
+u_1 := \sum_{p\le X} p u_p \sim \frac{X^2}{12\ell_d},\qquad
+u_2 := \sum_{p\le X} u_p^2 \sim \frac{X}{6\ell_d}.
+\end{gather*}
+Setting the ratio-optimal scalar $s := A/u_{\log} \sim 2L_d/X$, we obtain $2S_{\log}-A = A$,
+\[
+S_0 = s u_0 \sim \frac{L_d}{2\ell_d},\qquad
+S_1 = s u_1 \sim \frac{\beta L_d^3}{6\ell_d^2},\qquad
+A S_2 = A s^2 u_2 \sim \frac{2}{3\beta}\,A,\qquad
+dC(1+S_0)^2 \sim \frac{1}{8} = o(A).
+\]
+Also $S_{1,2}/d = o(S_0 S_1)$. Substituting into~\eqref{eq:mahler-master} gives
+\[
+L \;\ge\; (1-o(1))\,\frac{1 - \frac{2}{3\beta}}{2\cdot\frac{1}{2}\cdot\frac{\beta}{6}}\left(\frac{\ell_d}{L_d}\right)^3
+= (1-o(1))\!\left(\frac{6}{\beta} - \frac{4}{\beta^2}\right)\!\left(\frac{\ell_d}{L_d}\right)^3.
+\]
+Maximizing over $\beta>0$ attains the unique maximum $\frac{9}{2}-\frac{9}{4}=\frac{9}{4}$ at $\beta^*=4/3$.
+
+For clarity, the optimizing profile is not unique on a fixed interval. For nonzero continuous $u\ge0$ on $[0,1]$, put $I_j=\int_0^1t^j u(t)\,dt$ and $J=\int_0^1u(t)^2\,dt$. The same prime sums with $u(p/X)$ give the optimized value $I_0^3/(I_1J)$ after maximizing $2I_0/(\beta I_1)-J/(\beta^2I_0I_1)$ in $\beta$. Extend $u$ by zero and take $a=3I_1/I_0$. Then $2I_0/3\le\int_0^\infty u(t)(1-t/a)_+\,dt\le\sqrt{Ja/3}$. Thus the value is at most $9/4$, with equality precisely for positive multiples of $(1-t/a)_+$ with $0<a\le1$ (up to null sets).
+\end{proof}
+
+% ====================================================================
+\section{Proof of Theorem~\ref{thm:effective}: certified effective \texorpdfstring{$1/3$}{1/3} bound}
+% ====================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:effective}]
+By Lemma~\ref{lem:mahler-red}, assume $\Q(\alpha^p)=\Q(\alpha)$ for every prime $p$. Floating-point optimization proposes weights. Only the subsequent interval comparisons enter the proof. These use directed-rounding $60$-digit interval arithmetic (\texttt{mpmath.iv}, \texttt{dps=60}) by \texttt{verify.py}, partitioning $[3,\infty)$ into three exhaustive regimes with zero sampling.
+
+\medskip
+\noindent\textbf{Regime 1 ($3\le d\le 55$).}
+By Mossinghoff--Rhin--Wu~\cite[Thm.~1.1]{MRW2008} and Smyth~\cite{Smyth1971}, every non-cyclotomic algebraic integer $\alpha$ of degree $2\le d\le 55$ satisfies $M(\alpha)\ge\lambda_0$, where $\lambda_0$ is the unique root $>1$ of $P_{10}(x)=x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1$. Interval evaluation certifies
+\[
+P_{10}(1.1762808182599175) < 0 < P_{10}(1.1762808182599176)
+\]
+and $P'_{10}(x)>0$ throughout that bracket, yielding $\log\lambda_0 \ge 0.162357612007$. Since the function $t\mapsto(\log\log t/\log t)^3$ is maximized on $[3,\infty)$ at $t=e^e$ with maximum value $e^{-3}\le 0.049787068368$, every $3\le d\le 55$ satisfies
+\[
+\frac{\log M(\alpha)}{(\log\log d/\log d)^3} \;\ge\; e^3\log\lambda_0 \;\ge\; 3.26103981074.
+\]
+
+\medskip
+\noindent\textbf{Regime 2 ($56\le d\le 10^{50}$).}
+Notice that $56 > e^e \approx 15.154$, so $d\mapsto(\log\log d/\log d)^3$ is strictly decreasing on $[56,\infty)$. We cover $[56,10^{50}]$ by $924$ strictly contiguous integer blocks $[d_{\mathrm{lo}},d_{\mathrm{hi}}]$ with $d_0=56$, $d_{924}=10^{50}$, and step factors $1.015$ ($d<10^4$), $1.06$ ($d<10^{12}$), $1.25$ ($d<10^{20}$), and $1.65$ ($d<10^{50}$).
+
+On each block $[d_{\mathrm{lo}},d_{\mathrm{hi}}]$, fix a finite prime set $\cP$, nonnegative weights $\{w_p\}_{p\in\cP}$, and a kernel parameter $\varepsilon_1$ (with $e_1=\varepsilon_1/d_{\mathrm{hi}}$; for Two-Radius, $e_2=\kappa e_1$, $\kappa=1.4$, $a=0.5$). For every integer $d\in[d_{\mathrm{lo}},d_{\mathrm{hi}}]$:
+\begin{itemize}
+\item the denominator $2\bigl((1+S_0)(1+S_1)-(1+S_{1,2})/d\bigr)$ is bounded above by evaluating at $d_{\mathrm{hi}}$;
+\item fixing $e_j=\varepsilon_j/d_{\mathrm{hi}}$ keeps $A$ and $C\ge 0$ constant across the block, so the term $-dC(1+S_0)^2$ in~\eqref{eq:mahler-master} is minimized at $d=d_{\mathrm{hi}}$;
+\item the target $(\log\log d/\log d)^3$ is bounded above by evaluating at $d_{\mathrm{lo}}$.
+\end{itemize}
+Thus evaluating the ratio of the RHS lower endpoint (at $d_{\mathrm{hi}}$) to the LHS denominator upper endpoint (at $d_{\mathrm{hi}}$), divided by $(\log\log d_{\mathrm{lo}}/\log d_{\mathrm{lo}})^3$, produces a rigorously valid lower bound for \emph{every} integer $d\in[d_{\mathrm{lo}},d_{\mathrm{hi}}]$. For the Two-Radius kernel, every block explicitly verifies $a r_1 e_2^2 \le r_2 e_1^2$ and $C\ge 0$ in \texttt{mp.iv}, so~\eqref{eq:two-radius-closed} holds unconditionally on $\C^*\times\C^*$. Across all $924$ blocks, interval arithmetic certifies:
+\begin{itemize}
+\item Poisson: $\min c_{\mathrm{eff}} \ge 0.320054728142$ (worst block $[144,146]$);
+\item Two-Radius ($\kappa=1.4, a=0.5$): $\min c_{\mathrm{eff}} \ge 0.336684931731$ (worst block $[91,92]$).
+\end{itemize}
+
+\medskip
+\noindent\textbf{Regime 3 ($d\ge 10^{50}$, uniform closed-form analytic tail).}
+In the rest of this regime only, write $H=\log M(\alpha)$ to distinguish it from the logarithm of the degree. Set $D_0:=10^{50}$, $L_0:=\log D_0$, $\ell_0:=\log L_0$, $\beta:=4.0$, and $\varepsilon_0:=0.5$. For \emph{every} integer $d\ge D_0$, write $L:=\log d\ge L_0$ and $\ell:=\log L\ge\ell_0$, and apply Proposition~\ref{prop:mahler-master} with the single-radius Poisson kernel $K_r$ at $\varepsilon(d):=\varepsilon_0(\ell/L)^2$, $r(d):=1-\varepsilon(d)/d$, cutoff $X(d):=\beta L^2/\ell$, and triangle weights $w_p:=s(1-p/X)_+$ for primes $p\le X$. Note that $X(d)$ is strictly increasing for $L>\sqrt{e}$ and satisfies $X(d)\ge X_0:=\beta L_0^2/\ell_0 \approx 11171.167 > 563$.
+
+Consider the four elementary upper-bound antiderivatives
+\begin{align*}
+F_1(t) &:= t^2\!\left(\frac{1}{2\log t}+\frac{c_1}{\log^2 t}\right), &
+F_2(t) &:= t^2\!\left(\frac{1}{2\log^2 t}+\frac{c_2}{\log^3 t}\right), \\
+F_3(t) &:= t^3\!\left(\frac{1}{3\log t}+\frac{c_3}{\log^2 t}\right), &
+F_4(t) &:= t^3\!\left(\frac{1}{3\log^2 t}+\frac{c_4}{\log^3 t}\right)
+\end{align*}
+with $(c_1,c_2,c_3,c_4)=(0.30,0.66,0.13,0.27)$, and the four lower-bound antiderivatives
+\begin{align*}
+G_1(t) &:= \frac{t^2}{2\log t}+\frac{t^2}{4\log^2 t}, &
+G_2(t) &:= \frac{t^2}{2\log^2 t}, \\
+G_3(t) &:= \frac{t^3}{3\log t}+\frac{t^3}{9\log^2 t}, &
+G_4(t) &:= \frac{t^3}{3\log^2 t}.
+\end{align*}
+Direct differentiation shows $F_1'(t)\ge\frac{t}{\log t}$, $F_2'(t)\ge\frac{t}{\log^2 t}$, $F_3'(t)\ge\frac{t^2}{\log t}$, and $F_4'(t)\ge\frac{t^2}{\log^2 t}$ for all $t\ge 563$ whenever
+\[
+2c_1 - \tfrac{1}{2} - \tfrac{2c_1}{\log 563} \ge 0,\quad
+2c_2 - 1 - \tfrac{3c_2}{\log 563} \ge 0,\quad
+3c_3 - \tfrac{1}{3} - \tfrac{2c_3}{\log 563} \ge 0,\quad
+3c_4 - \tfrac{2}{3} - \tfrac{3c_4}{\log 563} \ge 0,
+\]
+all four of which are certified in \texttt{mp.iv}. Likewise, $G_1'(t)\le\frac{t}{\log t}$, $G_2'(t)\le\frac{t}{\log^2 t}$, $G_3'(t)\le\frac{t^2}{\log t}$, and $G_4'(t)\le\frac{t^2}{\log^2 t}$ hold for all $t>1$ (since e.g. $G_1'(t)=\frac{t}{\log t}-\frac{t}{2\log^3 t}$).
+
+By Rosser--Schoenfeld~\cite[Thms.~1, 2, 4]{RosserSchoenfeld1962},
+\begin{gather*}
+\vartheta(t) > t\!\left(1-\frac{1}{2\log t}\right)\;\; (t\ge 563), \\
+\pi(t) < \frac{t}{\log t}\!\left(1+\frac{3}{2\log t}\right)\;\; (t>1),\qquad
+\pi(t) > \frac{t}{\log t}\!\left(1+\frac{1}{2\log t}\right)\;\; (t\ge 67).
+\end{gather*}
+Using Abel summation and $\pi(563)=103$, we bound each of the four prime sums uniformly for all $X\ge X_0$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $u_{\log}(X) = \frac{1}{X}\int_2^X \vartheta(t)\,dt \ge \frac{1}{X}\int_{563}^X t\bigl(1-\frac{1}{2\log t}\bigr)\,dt \ge \frac{X}{2}\bigl(1 - \frac{1}{2\log X} - \frac{c_1}{\log^2 X} - \frac{563^2}{X^2}\bigr) =: \frac{X}{2} m_{\log}(X)$, since $t(1-\frac{1}{2\log t})\ge t - \frac{1}{2}F_1'(t)$.
+\item $u_0(X) = \frac{1}{X}\int_2^X \pi(t)\,dt \le \frac{563\cdot 103}{X} + \frac{1}{X}\bigl(F_1(X)+\frac{3}{2}F_2(X)\bigr) \le \frac{X}{2\log X} M_0(X)$, where $M_0(X) := 1 + \frac{2c_1+3/2}{\log X} + \frac{3c_2}{\log^2 X} + \frac{2\cdot 563\cdot 103\,\log X}{X^2}$.
+\item $u_1(X) = \sum_{p\le X} p(1-p/X) = \frac{2}{X}\int_2^X t\pi(t)\,dt - \int_2^X \pi(t)\,dt$. Bounding the first term above by $F_3+\frac{3}{2}F_4$ (plus $C_{\pi,1}:=\frac{563^2\cdot 103}{2}$ on $[2,563]$) and the second term below by $G_1+\frac{1}{2}G_2$ on $[67,X]$ yields $u_1(X)\le\frac{X^2}{6\log X} M_1(X)$, with
+\[
+M_1(X) := 1 + \frac{6(2c_3+1/2)}{\log X} + \frac{18c_4}{\log^2 X} + \frac{6\bigl(2C_{\pi,1}/X + G_1(67)+\frac{1}{2}G_2(67)\bigr)\log X}{X^2}.
+\]
+\item $u_2(X) = \sum_{p\le X}(1-p/X)^2 = \frac{2}{X}\int_2^X \pi(t)\,dt - \frac{2}{X^2}\int_2^X t\pi(t)\,dt$. Bounding the first term above by $F_1+\frac{3}{2}F_2$ (plus $C_{\pi,0}:=563\cdot 103$) and the second term below by $G_3+\frac{1}{2}G_4$ on $[67,X]$ yields $u_2(X)\le\frac{X}{3\log X} M_2(X)$, with
+\[
+M_2(X) := 1 + \frac{3(2c_1+3/2-5/9)}{\log X} + \frac{9c_2}{\log^2 X} + \frac{6\bigl(C_{\pi,0}+(G_3(67)+\frac{1}{2}G_4(67))/X\bigr)\log X}{X^2}.
+\]
+\end{enumerate}
+Every one of $m_{\log}(X)$ (increasing), $M_0(X)$, $M_1(X)$, and $M_2(X)$ (decreasing) is evaluated monotonically at $X_0$ in \texttt{mp.iv}, giving certified uniform constants
+\[
+m_{\log} \ge 0.940365,\qquad M_0 \le 1.256748,\qquad M_1 \le 1.546757,\qquad M_2 \le 1.591438.
+\]
+Next, $\frac{\log X}{2\ell} = 1 - \frac{\log\ell - \log\beta}{2\ell}$ is bounded below uniformly for all $\ell\ge\ell_0$ by evaluating at $\ell^*:=\max(\ell_0, e\beta)$ (where $(\log\ell-\log\beta)/(2\ell)$ attains its unique global maximum), giving $m_X \ge 0.954015$. For the kernel parameters, $L \le A = L + 2\log(L/\ell) - \log\varepsilon_0 \le M_A L$ with $M_A := 1 + (2\log(L_0/\ell_0)-\log\varepsilon_0)/L_0 \le 1.061415$ (since $t\mapsto(\log(t/\log t))/t$ is decreasing for $t\ge L_0$), and
+\[
+dC = -\frac{d}{2}\log\!\left(1-\frac{\varepsilon_0(\ell/L)^2}{d}\right) \le \frac{\varepsilon_0}{2\bigl(1-\varepsilon_0(\ell_0/L_0)^2/D_0\bigr)}\left(\frac{\ell}{L}\right)^2.
+\]
+Setting the scalar $s := A / (\frac{X}{2} m_{\log})$, we have $2S_{\log}-A \ge A$,
+\[
+1 + S_0 \le \left(\frac{M_A M_0}{2m_{\log}m_X}+\frac{\ell_0}{L_0}\right)\frac{L}{\ell} =: C_0 \frac{L}{\ell},
+\qquad
+1 + S_1 \le \left(\frac{M_A M_1\beta}{6m_{\log}m_X}+\frac{\ell_0^2}{L_0^3}\right)\frac{L^3}{\ell^2} =: C_1 \frac{L^3}{\ell^2},
+\]
+\[
+\frac{AS_2}{A} \le \frac{2 M_A^2 M_2}{3 m_{\log}^2 \beta m_X} =: R_{S_2},
+\qquad
+\frac{dC(1+S_0)^2}{A} \le \frac{\varepsilon_0 C_0^2}{2\bigl(1-\varepsilon_0(\ell_0/L_0)^2/D_0\bigr) L_0} =: R_B.
+\]
+Substituting into~\eqref{eq:mahler-master} and dropping the positive terms $C(1+S_2)$ and $(1+S_{1,2})/d$, every factor of $L,\ell,X,A$ cancels identically to yield, uniformly for \emph{all} $d\ge 10^{50}$,
+\[
+\frac{H}{(\ell/L)^3} \;\ge\; \frac{1 - R_{S_2} - R_B}{2 C_0 C_1} \;\ge\; 0.336592112734 \;>\; \frac{1}{3}.
+\]
+Taking the minimum over Regimes~1, 2, and~3 establishes both parts of Theorem~\ref{thm:effective}.
+\end{proof}
+
+% ====================================================================
+\section{The prime inequality and knot homology growth}
+% ====================================================================
+
+\begin{theorem}[A diagonal bound and the limit of the prime inequality]\label{thm:barrier}
+For any summable nonnegative sequence $\lambda=\{\lambda_k\}_{k=1}^\infty$ with $M:=\sum_{k=1}^\infty \lambda_k > 0$, set
+\[
+C_0(\lambda) := \sup_{\theta\in(0,\pi]}\left[\sum_{k=1}^\infty \lambda_k\cos(k\theta) + \log\!\bigl(2\sin(\theta/2)\bigr)\right].
+\]
+Then
+\[
+C_0(\lambda)\,e^M \;\ge\; \frac{1}{\pi - e^{-M}} \;>\; \frac{1}{\pi} \approx 0.318309886.
+\]
+Consequently, no kernel $K_\lambda$ of the above form on $\C^*$ inserted into the prime-only inequality~\eqref{eq:mahler-master} can improve either the rate $(\log\log d/\log d)^3$ or the asymptotic constant beyond $9/4$.
+\end{theorem}
+
+\begin{proof}
+Note that $\delta := e^{-M}$ lies in $(0,1)\subset(0,\pi)$. Consider the even probability density $\rho(\theta) := \frac{\pi}{\pi-\delta}\mathbf{1}_{[\delta,\pi]}(|\theta|)$ with respect to $\frac{d\theta}{2\pi}$. Its $k$-th Fourier cosine coefficient ($k\ge 1$) satisfies
+\[
+\hat{\rho}_k = \frac{1}{\pi-\delta}\int_\delta^\pi \cos(k\theta)\,d\theta = -\frac{\sin(k\delta)}{k(\pi-\delta)} \;\ge\; -\frac{\delta}{\pi-\delta}.
+\]
+Since $\int_0^\pi \log(2\sin(\theta/2))\,d\theta = 0$ and $2\sin(\theta/2)\le\theta$ for $\theta\in(0,\delta]$, integrating the defining inequality for $C_0(\lambda)$ against $\rho(\theta)\frac{d\theta}{2\pi}$ gives
+\begin{align*}
+C_0(\lambda)
+&\ge \sum_{k=1}^\infty \lambda_k \hat{\rho}_k + \frac{1}{\pi-\delta}\int_\delta^\pi \log\!\bigl(2\sin(\theta/2)\bigr)\,d\theta \\
+&\ge -\frac{M\delta}{\pi-\delta} - \frac{1}{\pi-\delta}\int_0^\delta \log\theta\,d\theta \\
+&= -\frac{M\delta}{\pi-\delta} + \frac{\delta(\log(1/\delta)+1)}{\pi-\delta}
+= \frac{e^{-M}}{\pi-e^{-M}},
+\end{align*}
+using $\log(1/\delta)=M$.
+
+Here is a uniform upper bound that also allows the prime weights and the kernel to vary arbitrarily with $d$. Let $R$ be the lower bound obtained by dividing the right side of~\eqref{eq:mahler-master} by the coefficient of $\log M(\alpha)$. Write $D=\log d$, $s=S_0$, $t=S_1/s$ and $l=\log t$. We need consider only subsequences on which $R\ge c(\log D/D)^3$ for some $c>0$, so $s>0$. Jensen gives $S_{\log}\le sl$. The denominator is at least $2(1-1/d)(1+s)(1+st)$, and positivity of the numerator implies $(d-1)C(1+s)^2<2sl$. Hence $R\le l/((1-1/d)t)$, so $t\le D^4$ eventually. The diagonal floor gives $A\ge M\ge D-O(\log\log D)$, since $(d-1)e^{-M}/\pi<l/2$.
+
+Now $t\to\infty$: if $t$ stayed bounded along a subsequence, at least half the weight would lie below $2t$, so $S_2\gg s^2$, contradicting $A(1+S_2)<2sl$. By Cauchy--Schwarz,
+\[
+ (2s/3)^2\le\left(\sum_p w_p(1-p/(3t))_+\right)^2
+ \le S_2\sum_{p\le3t}(1-p/(3t))^2
+ =(1+o(1))S_2 t/l .
+\]
+Use $(2sl-A)/s^2\le l^2/A$ and drop the net nonpositive $C$ term. Then
+\[
+ (1-1/d)R\le\frac{l^2}{2At}-(1-o(1))\frac{2Al}{9t^2}.
+\]
+The first term alone implies $t=O(D^2/\log D)$, hence $l\le(2+o(1))\log D$. Maximizing the quadratic in $1/t$ for fixed $l$ bounds the right side by $(1+o(1))9l^3/(32A^3)$. This proves the claimed ceiling for the displayed inequality, without a regularity assumption on the weights.
+\end{proof}
+
+\begin{corollary}[Effective torsion homology growth of fibered knots]\label{cor:knots}
+Let $K\subset S^3$ be a fibered knot of Seifert genus $g(K)\ge 2$ whose Alexander polynomial $\Delta_K\in\Z[t]$ is not a product of cyclotomic polynomials, and let $\Sigma_n(K)$ denote its $n$-fold cyclic branched cover. Then
+\[
+\lim_{n\to\infty}\frac{1}{n}\log\bigl|H_1(\Sigma_n(K);\Z)_{\mathrm{tors}}\bigr|
+\;\ge\; 0.336592112734\left(\frac{\log\log(2g(K))}{\log(2g(K))}\right)^3.
+\]
+\end{corollary}
+
+\begin{proof}
+By Silver and Williams~\cite{SilverWilliams2002}, the limit equals $\log M(\Delta_K)$. Since $\Delta_K$ is monic (as $K$ is fibered) and not a product of cyclotomic polynomials, it has an irreducible non-cyclotomic factor $P\in\Z[t]$ of degree $d_P$ satisfying $2\le d_P\le\deg\Delta_K=2g(K)$. Thus $\log M(\Delta_K)\ge\log M(P)$. If $d_P\le 55$, then $\log M(P)\ge\log\lambda_0\ge 0.162357612 > 0.336592112734\cdot e^{-3}$. If $d_P\ge 56$, apply Theorem~\ref{thm:effective} and the monotonicity of $t\mapsto(\log\log t/\log t)^3$ on $[56,\infty)$.
+\end{proof}
+
+% ====================================================================
+\section{Computational verification}
+% ====================================================================
+
+The standalone script \texttt{verify.py} (Python~3.12 with \texttt{numpy}, \texttt{scipy}, and \texttt{mpmath}, exit code~0) executes all verifications independently:
+\begin{itemize}
+\item \emph{Kernel checks:} PSD and global dominance for the $\C^*$-Poisson kernel ($r\in\{0.5,0.9,0.999\}$) and the closed-form Two-Radius kernel over $50{,}000$ random pairs in $\C^*\times\C^*$.
+\item \emph{Numerical $60$-digit \texttt{mpmath.iv} certificate for Theorem~\ref{thm:effective}:}
+\begin{itemize}
+\item Regime~1 ($3\le d\le 55$): Lehmer root bracket certified, $c_{\mathrm{eff}}\ge 3.26103981074$;
+\item Regime~2 ($924$ contiguous integer blocks on $[56,10^{50}]$): Poisson $\ge 0.320054728142$ and Two-Radius $\ge 0.336684931731$;
+\item Regime~3 (uniform Rosser--Schoenfeld tail for all $d\ge 10^{50}$): $c_{\mathrm{eff}}\ge 0.336592112734 > 1/3$.
+\end{itemize}
+\item \emph{Barrier check:} degree-$250$ linear program confirming $C_0(\lambda)e^M > 1/\pi$ at $M=4$.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{periodic} D.~Goel, \emph{Lehmer-Type Height Bounds Extend to Frobenius-Type Rational Maps over the Field of All Periodic Points}, Hexagon 2612.04569 (2026).
+\bibitem{CantorStraus1982}
+D.~G. Cantor and E.~G. Straus, \emph{On a conjecture of D.~H. Lehmer}, Acta Arith. \textbf{42} (1982), 97--100, with correction, p.~327.
+
+\bibitem{Dobrowolski1979}
+E.~Dobrowolski, \emph{On a question of Lehmer and the number of irreducible factors of a polynomial}, Acta Arith. \textbf{34} (1979), 391--401.
+
+\bibitem{Louboutin1983}
+R.~Louboutin, \emph{Sur la mesure de Mahler d'un nombre alg\'ebrique}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{296} (1983), 707--708.
+
+\bibitem{MRW2008}
+M.~J. Mossinghoff, G.~Rhin, and Q.~Wu, \emph{Minimal Mahler measures}, Exper. Math. \textbf{17} (2008), 451--458.
+
+\bibitem{RosserSchoenfeld1962}
+J.~B. Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94.
+
+\bibitem{SilverWilliams2002}
+D.~S. Silver and S.~G. Williams, \emph{Mahler measure, links and homology growth}, Topology \textbf{41} (2002), 979--991.
+
+\bibitem{Smyth1971}
+C.~J. Smyth, \emph{On the product of the conjugates outside the unit circle of an algebraic integer}, Bull. London Math. Soc. \textbf{3} (1971), 169--175.
+
+\bibitem{Voutier1996}
+P.~Voutier, \emph{An effective lower bound for the height of algebraic numbers}, Acta Arith. \textbf{74} (1996), 81--95.
+
+\end{thebibliography}
+
+\section*{Project and research support}
+Akram Younso directed this AI-assisted project and is the contact for correspondence. AI systems developed the mathematical arguments, drafted the text and assisted with verification. The scripts check the specified calculations. The general proofs are written arguments.
+We welcome research support, particularly computing time and access to advanced AI models for further mathematical work and formal verification.
+\end{document}
